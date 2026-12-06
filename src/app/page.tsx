@@ -622,6 +622,11 @@ const Portfolio: React.FC = () => {
       imageUrl: '/badges/aws-ai-practitioner.png'
     },
     {
+      title: 'AWS Certified AI Business Strategist Early Adopter',
+      publicUrl: 'https://www.credly.com/badges/14ff3b71-a94d-48a6-a76c-4a6460f56e18/public_url',
+      imageUrl: '/badges/aws-certified-ai-business-strategist-early-adopter.png'
+    },
+    {
       title: 'AWS Certified Cloud Practitioner',
       publicUrl: 'https://www.credly.com/badges/32aacb39-113c-4bd1-b69f-3120776bafcf/public_url',
       imageUrl: '/badges/aws-cloud-practitioner.png'
@@ -633,8 +638,8 @@ const Portfolio: React.FC = () => {
     }
   ];
 
-  // Early Adopter badges duplicate an exam already listed, so they don't count as separate certifications.
-  const certificationCount = certifications.filter((c) => !c.title.includes('Early Adopter')).length;
+  // Count distinct exams: an Early Adopter badge only counts when its standard badge isn't also listed.
+  const certificationCount = new Set(certifications.map((c) => c.title.replace(' Early Adopter', ''))).size;
 
   const education = [
       {

@@ -89,7 +89,7 @@
            • Led a GDPR-compliant document processing pipeline on Amazon Bedrock that turns 10,000+ medical insurance documents a month into structured data.
          </Text>
          <Text style={styles.paragraph} hyphenationCallback={word => [word]}>
-           This work is backed by 12 professional certifications, including AWS Certified Solutions Architect - Professional, AWS Certified Data Engineer - Associate, AWS Certified Security - Specialty, and HashiCorp Terraform Associate.
+           This work is backed by 13 professional certifications, including AWS Certified Solutions Architect - Professional, AWS Certified Data Engineer - Associate, AWS Certified Security - Specialty, and HashiCorp Terraform Associate.
          </Text>
          <Text style={styles.paragraph} hyphenationCallback={word => [word]}>
            I am based in Bengaluru, India, and open to relocating{data.location ? ` to ${data.location}` : ''}. I would welcome the chance to discuss how I can help {company} build reliable, secure data platforms. Thank you for your time and consideration.
