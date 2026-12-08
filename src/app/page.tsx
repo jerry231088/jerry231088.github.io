@@ -684,7 +684,7 @@ const Portfolio: React.FC = () => {
     phone: '+91 96117 24567',
     email: 'jerry231088@gmail.com',
     linkedin: 'https://www.linkedin.com/in/neerajksingh231088',
-    location: 'Bengaluru, India · Open to relocation to the US',
+    location: 'Bengaluru, India · Open to relocate',
     summary: [
       'Senior Data Engineer and AWS Solutions Architect with ~12 years of software engineering experience, including ~8 years designing and delivering production data platforms on AWS. Builds data lakes, real-time streaming pipelines, and governed analytics platforms - from millions of live sports events streamed through Kinesis and Kafka (MSK) to secure, self-serve BI on Lake Formation and Athena.',
       `Owns architecture end to end, from greenfield design to production: Terraform infrastructure as code, zero-trust security with privacy built in (GDPR-compliant pipelines; zero findings in a client penetration test), and cost-efficient serverless design. Applies Generative AI where it strengthens the data platform - for example, an Amazon Bedrock pipeline that turns 10,000+ documents a month into structured data. Holds ${certificationCount} professional certifications across AWS and HashiCorp Terraform, including Solutions Architect - Professional, Data Engineer - Associate, and Security - Specialty.`,
@@ -763,7 +763,7 @@ const Portfolio: React.FC = () => {
         <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-zinc-400 mb-8">
           <MapPin className="h-4 w-4 text-rose-400" /> Bengaluru, India
           <span className="text-zinc-600">·</span>
-          <span className="text-emerald-400">Open to relocation to the US</span>
+          <span className="text-emerald-400">Open to relocate</span>
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <span className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-sky-500/40 text-sky-300 bg-sky-500/10 shadow-[0_0_18px_rgba(56,189,248,0.35)]">
@@ -1120,7 +1120,7 @@ const Portfolio: React.FC = () => {
         <h3 className="text-3xl font-bold mb-2 text-white text-center">Get In Touch</h3>
         <div className="h-px w-12 bg-zinc-700 mx-auto mb-4" />
         <p className="text-zinc-400 text-center mb-12">
-          Open to Senior Data Engineer and Solutions Architect roles · Open to relocation to the US.
+          Open to Senior Data Engineer and Solutions Architect roles · Open to relocate.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">

@@ -21,7 +21,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "Neeraj Kumar Singh - Senior Data Engineer | AWS Solutions Architect",
-  description: "Senior Data Engineer and AWS Solutions Architect with ~12 years of experience building data lakes, real-time streaming pipelines, and secure, governed data platforms on AWS. Open to relocation to the US.",
+  description: "Senior Data Engineer and AWS Solutions Architect with ~12 years of experience building data lakes, real-time streaming pipelines, and secure, governed data platforms on AWS. Open to relocate.",
 };
 
 export default function RootLayout({
