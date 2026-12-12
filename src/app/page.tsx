@@ -1,9 +1,12 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import React from "react";
-import { Phone, Mail, Linkedin, Youtube, Compass, Clock, Cloud, Award, Briefcase, Cpu, Database, Code2, Layers, GitBranch, Activity, BarChart3, FileText, Calendar, MapPin, Hash, CheckCircle2, ExternalLink, Menu, X, ShieldCheck, type LucideIcon } from 'lucide-react';
+import {
+  Mail, Linkedin, Phone, Youtube, MapPin, Award, Briefcase, Clock, Cloud, Compass, Cpu, Database, Code2, Layers,
+  GitBranch, Activity, BarChart3, FileText, ShieldCheck, GraduationCap, ArrowRight, ArrowUpRight, Copy, Check,
+  Menu, X, type LucideIcon,
+} from 'lucide-react';
 import dynamic from 'next/dynamic';
 
 import type { ResumeDownloadButtonProps } from '@/components/ResumeDownloadButton';
@@ -11,7 +14,7 @@ import { boldSegments } from '@/lib/boldSegments';
 
 const renderBold = (text: string) =>
   boldSegments(text).map((seg, i) =>
-    seg.bold ? <strong key={i} className="font-semibold text-zinc-200">{seg.text}</strong> : <React.Fragment key={i}>{seg.text}</React.Fragment>
+    seg.bold ? <strong key={i} className="font-semibold text-zinc-100">{seg.text}</strong> : <React.Fragment key={i}>{seg.text}</React.Fragment>
   );
 
 const ResumeDownloadButton = dynamic<ResumeDownloadButtonProps>(
@@ -40,112 +43,18 @@ type ExperienceJob = {
   }[];
 };
 
-type CardSize = { width: number; height: number; gap: number };
-type CardSizes = { mobile: CardSize; tablet: CardSize; desktop: CardSize };
+const EMAIL = 'jerry231088@gmail.com';
+const PHONE = '+91 96117 24567';
+const LINKEDIN = 'https://www.linkedin.com/in/neerajksingh231088/';
 
-// Breakpoints for the ring carousels so cards never overflow small screens.
-const EXPERIENCE_SIZES: CardSizes = {
-  mobile: { width: 260, height: 520, gap: 12 },
-  tablet: { width: 320, height: 580, gap: 20 },
-  desktop: { width: 380, height: 620, gap: 24 },
-};
-
-const SKILL_SIZES: CardSizes = {
-  mobile: { width: 260, height: 440, gap: 12 },
-  tablet: { width: 320, height: 460, gap: 20 },
-  desktop: { width: 380, height: 480, gap: 24 },
-};
-
-function useCardSize(sizes: CardSizes) {
-  const [size, setSize] = React.useState(sizes.desktop);
-
-  React.useEffect(() => {
-    const updateSize = () => {
-      const w = window.innerWidth;
-      if (w < 640) setSize(sizes.mobile);
-      else if (w < 1024) setSize(sizes.tablet);
-      else setSize(sizes.desktop);
-    };
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, [sizes]);
-
-  return size;
-}
-
-const EXPERIENCE_ACCENTS = [
-  {
-    card: "border-sky-500/30 shadow-[0_0_30px_rgba(56,189,248,0.12)] hover:border-sky-400/60 hover:shadow-[0_0_35px_rgba(56,189,248,0.25)]",
-    activeCard: "border-sky-400/70 shadow-[0_0_50px_rgba(56,189,248,0.35)]",
-    activeBg: "bg-gradient-to-br from-sky-500/25 via-violet-500/10 to-transparent",
-    text: "text-sky-400",
-    tag: "border-sky-500/40 text-sky-300 bg-sky-500/10",
-    glow: "from-sky-500/50 via-violet-500/30 to-rose-500/40",
-  },
-  {
-    card: "border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.12)] hover:border-emerald-400/60 hover:shadow-[0_0_35px_rgba(16,185,129,0.25)]",
-    activeCard: "border-emerald-400/70 shadow-[0_0_50px_rgba(16,185,129,0.35)]",
-    activeBg: "bg-gradient-to-br from-emerald-500/25 via-sky-500/10 to-transparent",
-    text: "text-emerald-400",
-    tag: "border-emerald-500/40 text-emerald-300 bg-emerald-500/10",
-    glow: "from-emerald-500/50 via-sky-500/30 to-violet-500/40",
-  },
-  {
-    card: "border-violet-500/30 shadow-[0_0_30px_rgba(139,92,246,0.12)] hover:border-violet-400/60 hover:shadow-[0_0_35px_rgba(139,92,246,0.25)]",
-    activeCard: "border-violet-400/70 shadow-[0_0_50px_rgba(139,92,246,0.35)]",
-    activeBg: "bg-gradient-to-br from-violet-500/25 via-rose-500/10 to-transparent",
-    text: "text-violet-400",
-    tag: "border-violet-500/40 text-violet-300 bg-violet-500/10",
-    glow: "from-violet-500/50 via-rose-500/30 to-sky-500/40",
-  },
-  {
-    card: "border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.12)] hover:border-amber-400/60 hover:shadow-[0_0_35px_rgba(245,158,11,0.25)]",
-    activeCard: "border-amber-400/70 shadow-[0_0_50px_rgba(245,158,11,0.35)]",
-    activeBg: "bg-gradient-to-br from-amber-500/25 via-emerald-500/10 to-transparent",
-    text: "text-amber-400",
-    tag: "border-amber-500/40 text-amber-300 bg-amber-500/10",
-    glow: "from-amber-500/50 via-emerald-500/30 to-sky-500/40",
-  },
-];
-
-const SKILL_ACCENTS = [
-  {
-    iconClass: "text-sky-400",
-    iconWrap: "bg-sky-500/10 border-sky-500/40",
-    tagClass: "border-sky-500/40 text-sky-300 bg-sky-500/10",
-    cardClass: "border-sky-500/30 shadow-[0_0_30px_rgba(56,189,248,0.12)]",
-    activeCard: "border-sky-400/70 shadow-[0_0_45px_rgba(56,189,248,0.35)]",
-    activeBg: "bg-gradient-to-br from-sky-500/25 via-violet-500/10 to-transparent",
-    glow: "from-sky-500/50 via-violet-500/30 to-rose-500/40",
-  },
-  {
-    iconClass: "text-amber-400",
-    iconWrap: "bg-amber-500/10 border-amber-500/40",
-    tagClass: "border-amber-500/40 text-amber-300 bg-amber-500/10",
-    cardClass: "border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.12)]",
-    activeCard: "border-amber-400/70 shadow-[0_0_45px_rgba(245,158,11,0.35)]",
-    activeBg: "bg-gradient-to-br from-amber-500/25 via-emerald-500/10 to-transparent",
-    glow: "from-amber-500/50 via-emerald-500/30 to-sky-500/40",
-  },
-  {
-    iconClass: "text-emerald-400",
-    iconWrap: "bg-emerald-500/10 border-emerald-500/40",
-    tagClass: "border-emerald-500/40 text-emerald-300 bg-emerald-500/10",
-    cardClass: "border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.12)]",
-    activeCard: "border-emerald-400/70 shadow-[0_0_45px_rgba(16,185,129,0.35)]",
-    activeBg: "bg-gradient-to-br from-emerald-500/25 via-sky-500/10 to-transparent",
-    glow: "from-emerald-500/50 via-sky-500/30 to-violet-500/40",
-  },
-  {
-    iconClass: "text-violet-400",
-    iconWrap: "bg-violet-500/10 border-violet-500/40",
-    tagClass: "border-violet-500/40 text-violet-300 bg-violet-500/10",
-    cardClass: "border-violet-500/30 shadow-[0_0_30px_rgba(139,92,246,0.12)]",
-    activeCard: "border-violet-400/70 shadow-[0_0_45px_rgba(139,92,246,0.35)]",
-    activeBg: "bg-gradient-to-br from-violet-500/25 via-rose-500/10 to-transparent",
-    glow: "from-violet-500/50 via-rose-500/30 to-sky-500/40",
-  },
+const NAV_LINKS = [
+  { id: "about", label: "About" },
+  { id: "impact", label: "Impact" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "certifications", label: "Certifications" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
 ];
 
 const SKILL_META: Record<string, { icon: LucideIcon; tagline: string }> = {
@@ -161,189 +70,198 @@ const SKILL_META: Record<string, { icon: LucideIcon; tagline: string }> = {
   "Project Management & Documentation": { icon: FileText, tagline: "Planning & knowledge management" },
 };
 
-// Pulsing gradient halo behind a card; shown while active, or while hovering an ancestor marked `group/glow`.
-const HoverGlow: React.FC<{ gradient: string; active?: boolean }> = ({ gradient, active }) => (
-  <div
-    aria-hidden
-    className={`pointer-events-none absolute -inset-4 -z-10 transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0 group-hover/glow:opacity-100"}`}
-  >
-    <div className={`h-full w-full rounded-2xl bg-gradient-to-r ${gradient} blur-2xl animate-[glow-pulse_2.4s_ease-in-out_infinite]`} />
-  </div>
-);
+const PRIMARY_STACK = ["Python", "AWS", "Terraform", "PySpark", "Kafka (MSK)", "Kinesis", "Glue & Athena", "Amazon Bedrock"];
 
-// Signed shortest distance from the active card around the ring, e.g. for 5 cards: -2..2.
-function circularOffset(i: number, active: number, n: number) {
-  let d = (((i - active) % n) + n) % n;
-  if (d > n / 2) d -= n;
-  return d;
+const DOMAINS = ["Defense", "Healthcare", "FinTech", "Sports Tech", "Enterprise AI"];
+
+// Headline results lifted from the experience bullets below; keep them in sync.
+const IMPACT = [
+  { metric: "~60%", label: "faster time-to-production", context: "Hybrid AWS + on-prem defense demonstrator, delivered in two 3-week sprints" },
+  { metric: "~70%", label: "less manual modeling effort", context: "Bedrock workflow that auto-generates BPMN 2.0 defense process models" },
+  { metric: "10,000+", label: "documents processed / month", context: "GDPR-compliant GenAI extraction pipeline for German health insurance" },
+  { metric: "Zero", label: "pen-test findings", context: "Terraform-defined, zero-trust IAM infrastructure audited by the client" },
+  { metric: "Days → hours", label: "model deployment time", context: "vLLM GPU platform with KMS-encrypted, third-party CI/CD delivery" },
+  { metric: "< $10", label: "per month for governed BI", context: "Self-serve reporting on Glue, Athena & Lake Formation, praised by the Head of Product" },
+];
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+// Parses "Aug 2023" (or "Present") without relying on Date string parsing, which Safari rejects for this format.
+function parseMonthYear(value: string): Date {
+  const trimmed = value.trim();
+  if (trimmed === 'Present') return new Date();
+  const [month, year] = trimmed.split(/\s+/);
+  return new Date(Number(year), MONTHS.indexOf(month.slice(0, 3).toLowerCase()), 1);
 }
 
-// Looping carousel: the selected card sits centred with a pulsing glow, the rest shrink and fade around it.
-const RingCarousel: React.FC<{
-  count: number;
-  sizes: CardSizes;
-  label: string;
-  glowFor: (idx: number) => string;
-  renderCard: (idx: number, isActive: boolean, height: number) => React.ReactNode;
-}> = ({ count, sizes, label, glowFor, renderCard }) => {
-  const { width, height, gap } = useCardSize(sizes);
-  const step = width + gap;
-  const [ring, setRing] = React.useState({ active: 0, prev: 0 });
-  const [paused, setPaused] = React.useState(false);
+function periodBounds(period: string) {
+  const [start, end] = period.split(' - ');
+  return { start: parseMonthYear(start), end: parseMonthYear(end) };
+}
 
-  const goTo = React.useCallback(
-    (target: (active: number) => number) =>
-      setRing(({ active }) => ({ prev: active, active: ((target(active) % count) + count) % count })),
-    [count]
-  );
+function formatDuration(period: string) {
+  const { start, end } = periodBounds(period);
+  const months = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth() + 1;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  return [years && `${years} yr${years > 1 ? 's' : ''}`, rest && `${rest} mo${rest > 1 ? 's' : ''}`].filter(Boolean).join(' ');
+}
+
+function certLevel(title: string) {
+  if (title.includes('Professional')) return 'Professional';
+  if (title.includes('Specialty')) return 'Specialty';
+  if (title.includes('Associate')) return 'Associate';
+  if (title.includes('Practitioner')) return 'Foundational';
+  return 'Certified';
+}
+
+// Highlights the nav link for whichever section sits in the middle of the viewport.
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => goTo((a) => a + 1), 4500);
-    return () => clearInterval(timer);
-  }, [paused, goTo]);
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [ids]);
 
-  const moved = Math.abs(circularOffset(ring.active, ring.prev, count));
+  return active;
+}
 
-  return (
-    <>
-      <motion.div
-        className="relative w-full overflow-hidden"
-        style={{ height: height + 100, touchAction: "pan-y" }}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onPanEnd={(_, info) => {
-          if (info.offset.x < -50) goTo((a) => a + 1);
-          else if (info.offset.x > 50) goTo((a) => a - 1);
-        }}
-      >
-        {Array.from({ length: count }, (_, idx) => {
-          const offset = circularOffset(idx, ring.active, count);
-          const dist = Math.abs(offset);
-          const isActive = dist === 0;
-          // A card wrapping from one end of the ring to the other jumps instead of sliding across the centre.
-          const wrapped = moved > 0 && Math.abs(offset - circularOffset(idx, ring.prev, count)) !== moved;
-          return (
-            <motion.div
-              key={idx}
-              className="absolute top-1/2 left-1/2"
-              style={{
-                width,
-                height,
-                marginLeft: -width / 2,
-                marginTop: -height / 2,
-                zIndex: 10 - 2 * Math.min(dist, 4),
-                cursor: isActive ? "default" : "pointer",
-              }}
-              onClick={() => !isActive && goTo(() => idx)}
-              initial={false}
-              animate={{
-                x: offset * step,
-                scale: isActive ? 1 : dist === 1 ? 0.88 : 0.78,
-                opacity: isActive ? 1 : dist === 1 ? 0.55 : dist === 2 ? 0.2 : 0,
-                filter: isActive ? "grayscale(0)" : "grayscale(0.8)",
-              }}
-              transition={wrapped ? { duration: 0 } : { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-            >
-              {isActive && (
-                <motion.div
-                  className={`absolute -inset-4 rounded-2xl bg-gradient-to-r ${glowFor(idx)} blur-2xl -z-10`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: [0.55, 1, 0.55], scale: [1, 1.04, 1] }}
-                  transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                />
-              )}
-              {renderCard(idx, isActive, height)}
-            </motion.div>
-          );
-        })}
-      </motion.div>
-      <div className="flex justify-center gap-2 pt-4">
-        {Array.from({ length: count }, (_, idx) => (
-          <button
-            key={idx}
-            type="button"
-            aria-label={`Show ${label} ${idx + 1}`}
-            onClick={() => goTo(() => idx)}
-            className={`h-1.5 rounded-full transition-all ${idx === ring.active ? "w-6 bg-white" : "w-1.5 bg-zinc-700 hover:bg-zinc-500"}`}
-          />
-        ))}
-      </div>
-    </>
-  );
-};
+const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 
-const ExperienceCard: React.FC<{
-  job: ExperienceJob;
-  idx: number;
-  isActive: boolean;
-  height: number;
-}> = ({ job, idx, isActive, height }) => {
-  const accent = EXPERIENCE_ACCENTS[idx % EXPERIENCE_ACCENTS.length];
+const FadeIn: React.FC<{ children: React.ReactNode; className?: string; delay?: number }> = ({ children, className, delay = 0 }) => (
+  <motion.div
+    className={className}
+    initial={{ opacity: 0, y: 16 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-60px" }}
+    transition={{ duration: 0.5, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+  >
+    {children}
+  </motion.div>
+);
 
-  return (
-        <Card
-          style={{ height }}
-          className={`flex flex-col hover:scale-100 transition-colors duration-500 ${isActive ? `${accent.activeCard} ${accent.activeBg}` : accent.card}`}
-        >
-          <CardContent className="p-6 space-y-5 overflow-y-auto flex-1">
-          <div className="flex items-start gap-4">
-            <div className={`h-12 w-12 flex-none rounded-lg bg-white flex items-center justify-center text-lg font-bold ${accent.text}`}>
-              {job.company.charAt(0)}
-            </div>
-            <div>
-              <h4 className="text-lg font-bold text-white leading-snug">{job.company}</h4>
-              <p className={`font-mono text-xs ${accent.text}`}>&gt; {job.designation}</p>
-            </div>
+const Section: React.FC<{
+  id: string;
+  eyebrow: string;
+  title: string;
+  description?: React.ReactNode;
+  children: React.ReactNode;
+}> = ({ id, eyebrow, title, description, children }) => (
+  <section id={id} className="border-t border-white/[0.06] py-20 sm:py-24">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <FadeIn className="mb-10 sm:mb-12">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400 mb-3">{eyebrow}</p>
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">{title}</h2>
+        {description && <p className="mt-3 text-zinc-400 max-w-2xl leading-relaxed">{description}</p>}
+      </FadeIn>
+      {children}
+    </div>
+  </section>
+);
+
+const Chip: React.FC<{ children: React.ReactNode; tone?: "default" | "accent" }> = ({ children, tone = "default" }) => (
+  <span
+    className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs ${
+      tone === "accent"
+        ? "border-sky-400/25 bg-sky-400/10 text-sky-300"
+        : "border-white/[0.08] bg-white/[0.03] text-zinc-300"
+    }`}
+  >
+    {children}
+  </span>
+);
+
+const ExperienceItem: React.FC<{ job: ExperienceJob; isCurrent: boolean }> = ({ job, isCurrent }) => (
+    <li className="relative pl-8 sm:pl-10">
+      <span
+        aria-hidden
+        className={`absolute left-[-5px] top-2 h-2.5 w-2.5 rounded-full ring-4 ring-zinc-950 ${isCurrent ? "bg-sky-400" : "bg-zinc-600"}`}
+      />
+      <FadeIn>
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-6 mb-4">
+          <div>
+            <h3 className="text-lg font-semibold text-white">{job.company}</h3>
+            <p className="text-zinc-300">{job.designation}</p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-            <span className="flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-rose-400" /> {job.period}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-rose-400" /> {job.location}
-            </span>
+          <div className="text-sm text-zinc-400 sm:text-right flex-none">
+            <p className="flex sm:justify-end items-center gap-2">
+              {job.period}
+              {isCurrent && <span className="rounded-full bg-sky-400/10 px-2 py-0.5 text-[11px] font-medium text-sky-300">Current</span>}
+            </p>
+            <p className="text-zinc-500">
+              <span suppressHydrationWarning>{formatDuration(job.period)}</span> · {job.location}
+            </p>
           </div>
+        </div>
 
-          <div className="space-y-5">
-            {job.projects.map((project, pIdx) => (
-              <div key={pIdx} className="border-t border-zinc-700 pt-4">
-                <div className="flex items-center justify-between mb-2">
-                  <h5 className="font-semibold text-white text-sm">{project.name}</h5>
-                  {project.youtubeUrl && (
-                    <a href={project.youtubeUrl} target="_blank" rel="noopener noreferrer" title="Watch PI Demo on YouTube" className="text-red-500 hover:text-red-400 transition-colors">
-                      <Youtube className="h-5 w-5" />
-                    </a>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-1.5 mb-2">
-                  {project.role.split('|').map((r, i) => (
-                    <span key={i} className={`px-1.5 py-0.5 rounded text-[9px] font-mono uppercase tracking-widest border ${accent.tag}`}>
-                      {r.trim()}
-                    </span>
-                  ))}
-                </div>
-                <ul className="list-disc list-inside space-y-1 text-zinc-400 text-xs">
-                  {project.details.map((d, i) => (
-                    <li key={i}>{renderBold(d)}</li>
-                  ))}
-                </ul>
-                {!!project.tools?.length && (
-                  <div className="flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-zinc-800">
-                    <span className="text-[9px] font-mono uppercase tracking-widest text-zinc-500 mr-1">Tools:</span>
-                    {project.tools.map((tool, tIdx) => (
-                      <span key={tIdx} className="px-1.5 py-0.5 rounded bg-zinc-700/60 text-zinc-300 text-[9px]">
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
+        <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] divide-y divide-white/[0.06]">
+          {job.projects.map((project) => (
+            <div key={project.name} className="p-5">
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-2">
+                <h4 className="font-medium text-zinc-100">{project.name}</h4>
+                {project.youtubeUrl && (
+                  <a
+                    href={project.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
+                  >
+                    <Youtube className="h-4 w-4 text-red-500" /> Watch demo
+                  </a>
                 )}
               </div>
-            ))}
-          </div>
-          </CardContent>
-        </Card>
+              <p className="text-xs text-zinc-500 mb-3">{project.role.split('|').map((r) => r.trim()).join(' · ')}</p>
+              <ul className="space-y-2 text-sm text-zinc-400 leading-relaxed">
+                {project.details.map((d, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span aria-hidden className="mt-2 h-1 w-1 flex-none rounded-full bg-zinc-500" />
+                    <span>{renderBold(d)}</span>
+                  </li>
+                ))}
+              </ul>
+              {!!project.tools?.length && (
+                <div className="flex flex-wrap gap-1.5 mt-4">
+                  {project.tools.map((tool) => <Chip key={tool}>{tool}</Chip>)}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </FadeIn>
+    </li>
+);
+
+const CopyEmailButton: React.FC = () => {
+  const [copied, setCopied] = React.useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label="Copy email address"
+      className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 px-4 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors"
+    >
+      {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+      {copied ? "Copied" : "Copy email"}
+    </button>
   );
 };
 
@@ -493,28 +411,11 @@ const Portfolio: React.FC = () => {
     }
   ];
 
-  // THIS BLOCK AUTOMATICALLY SORT THE EXPERIENCES
-  const sortedExperiences = [...experiences].sort((a, b) => {
-    const getEndDate = (period: string): Date => {
-      const endDateStr = period.split('-')[1].trim();
-      if (endDateStr === 'Present') {
-        // Use current date for "Present" to ensure it's always first
-        return new Date();
-      }
-      return new Date(endDateStr);
-    };
+  // Newest first, by end date ("Present" counts as today).
+  const sortedExperiences = [...experiences].sort(
+    (a, b) => periodBounds(b.period).end.getTime() - periodBounds(a.period).end.getTime()
+  );
 
-    const dateA = getEndDate(a.period);
-    const dateB = getEndDate(b.period);
-
-    // Sort in descending order (newest first)
-    return dateB.getTime() - dateA.getTime();
-  });
-
-  const [selectedAboutStat, setSelectedAboutStat] = React.useState<number | null>(null);
-  // Index into the doubled marquee list, so only the clicked copy of a certificate lights up.
-  const [selectedCert, setSelectedCert] = React.useState<number | null>(null);
-  const [educationSelected, setEducationSelected] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   const skillCategories = [
@@ -699,51 +600,69 @@ const Portfolio: React.FC = () => {
     certifications,
   };
 
-  const navLinks = [
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-    { href: "#experience", label: "Experience" },
-    { href: "#certifications", label: "Certifications" },
-    { href: "#education", label: "Education" },
-    { href: "#contact", label: "Contact" },
+  const activeSection = useActiveSection(SECTION_IDS);
+  const featuredCerts = certifications.filter((c) =>
+    ['/badges/aws-sa-pro.png', '/badges/aws-data-engineer.png', '/badges/aws-certified-security-specialty.png'].includes(c.imageUrl)
+  );
+
+  const heroStats = [
+    { icon: Clock, value: "~12 yrs", label: "Software engineering" },
+    { icon: Cloud, value: "~8 yrs", label: "Data platforms on AWS" },
+    { icon: Award, value: `${certificationCount}`, label: "Professional certifications" },
+    { icon: Briefcase, value: `${sortedExperiences.length}`, label: "Companies" },
   ];
 
   return (
-    <div className="min-h-screen bg-zinc-900 text-zinc-50">
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-zinc-900"
+      >
+        Skip to content
+      </a>
+
       {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-zinc-700 bg-zinc-900/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-          <a href="#top" className="font-mono text-sm font-bold tracking-widest text-white border border-zinc-700 rounded-md px-2 py-1 flex-none">
-            NS
+      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-zinc-950/80 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <a href="#top" className="flex items-center gap-2.5 flex-none">
+            <span className="h-8 w-8 rounded-lg bg-white text-zinc-900 font-semibold text-sm flex items-center justify-center">NS</span>
+            <span className="hidden sm:block text-sm font-medium text-zinc-200">Neeraj Kumar Singh</span>
           </a>
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm text-zinc-400">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="hover:text-white transition-colors">
+          <nav aria-label="Sections" className="hidden lg:flex items-center gap-1 text-sm">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                aria-current={activeSection === link.id ? "true" : undefined}
+                className={`rounded-md px-3 py-1.5 transition-colors ${activeSection === link.id ? "bg-white/[0.06] text-white" : "text-zinc-400 hover:text-white"}`}
+              >
                 {link.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <ResumeDownloadButton data={portfolioData} />
+          <div className="flex items-center gap-2">
             <CoverLetterDownloadLink />
+            <ResumeDownloadButton data={portfolioData} />
             <button
               type="button"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden flex-none h-9 w-9 flex items-center justify-center rounded-md border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
+              className="lg:hidden flex-none h-9 w-9 flex items-center justify-center rounded-lg border border-white/10 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
         {mobileMenuOpen && (
-          <nav className="lg:hidden border-t border-zinc-700 bg-zinc-900/95 px-4 sm:px-6 py-4 flex flex-col gap-3 text-sm text-zinc-300">
-            {navLinks.map((link) => (
+          <nav aria-label="Sections" className="lg:hidden border-t border-white/[0.06] px-4 sm:px-6 py-3 grid grid-cols-2 gap-1 text-sm">
+            {NAV_LINKS.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
+                key={link.id}
+                href={`#${link.id}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-white transition-colors"
+                className={`rounded-md px-3 py-2 transition-colors ${activeSection === link.id ? "bg-white/[0.06] text-white" : "text-zinc-400 hover:text-white"}`}
               >
                 {link.label}
               </a>
@@ -752,434 +671,278 @@ const Portfolio: React.FC = () => {
         )}
       </header>
 
-      {/* Hero Section */}
-      <section id="top" className="text-center py-24 px-6 border-b border-zinc-700">
-        <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white">
-          Neeraj Kumar Singh
-        </h1>
-        <p className="text-lg md:text-2xl font-semibold text-zinc-200 mb-3">
-          Senior Data Engineer &amp; AWS Solutions Architect
-        </p>
-        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-zinc-400 mb-8">
-          <MapPin className="h-4 w-4 text-rose-400" /> Bengaluru, India
-          <span className="text-zinc-600">·</span>
-          <span className="text-emerald-400">Open to relocate</span>
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <span className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-sky-500/40 text-sky-300 bg-sky-500/10 shadow-[0_0_18px_rgba(56,189,248,0.35)]">
-            AWS Certified Solutions Architect - Professional
-          </span>
-          <span className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 shadow-[0_0_18px_rgba(16,185,129,0.35)]">
-            AWS Certified Data Engineer - Associate
-          </span>
-          <span className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-violet-500/40 text-violet-300 bg-violet-500/10 shadow-[0_0_18px_rgba(139,92,246,0.35)]">
-            AWS Certified Security - Specialty
-          </span>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-          <a href="#experience" className="px-5 py-2 rounded-md bg-white text-zinc-900 text-sm font-semibold hover:bg-zinc-200 transition-colors">
-            View Experience
-          </a>
-          <a href="#contact" className="px-5 py-2 rounded-md border border-zinc-600 text-zinc-200 text-sm font-semibold hover:border-zinc-400 hover:text-white transition-colors">
-            Get in Touch
-          </a>
+      <main id="main">
+      {/* Hero */}
+      <section id="top" className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(56,189,248,0.10),transparent)]"
+        />
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
+          <FadeIn>
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1 text-xs sm:text-sm text-emerald-300 mb-6">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Open to Senior Data Engineer &amp; Solutions Architect roles · Open to relocate
+            </p>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white">
+              Neeraj Kumar Singh
+            </h1>
+            <p className="mt-3 text-xl sm:text-2xl text-zinc-300">
+              Senior Data Engineer &amp; AWS Solutions Architect
+            </p>
+            <p className="mt-5 max-w-2xl text-zinc-400 leading-relaxed">
+              I design and ship secure, cost-efficient data platforms on AWS - real-time streaming, governed data
+              lakes, and GenAI pipelines that turn documents into structured data. Architecture to production, end to end.
+            </p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-400">
+              <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-zinc-500" /> Bengaluru, India</span>
+              <span className="flex items-center gap-1.5"><Briefcase className="h-4 w-4 text-zinc-500" /> Currently at {sortedExperiences[0].company.split(' ').slice(0, 2).join(' ')}</span>
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-medium text-zinc-900 hover:bg-zinc-200 transition-colors"
+              >
+                <Mail className="h-4 w-4" /> Get in touch
+              </a>
+              <a
+                href="#experience"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 px-4 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors"
+              >
+                View experience <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href={LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.1} className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.06]">
+            {heroStats.map((stat) => (
+              <div key={stat.label} className="bg-zinc-950 p-5">
+                <stat.icon className="h-4 w-4 text-sky-400 mb-3" />
+                <p className="text-2xl sm:text-3xl font-semibold text-white">{stat.value}</p>
+                <p className="mt-1 text-xs sm:text-sm text-zinc-500">{stat.label}</p>
+              </div>
+            ))}
+          </FadeIn>
+
+          <FadeIn delay={0.15} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500">Key credentials</span>
+            {featuredCerts.map((cert) => (
+              <a
+                key={cert.title}
+                href={cert.publicUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-zinc-300 hover:text-white transition-colors"
+              >
+                <img src={cert.imageUrl} alt="" className="h-7 w-7 object-contain" />
+                {cert.title.replace('AWS Certified ', '')}
+              </a>
+            ))}
+          </FadeIn>
         </div>
       </section>
 
       {/* About */}
-      <section id="about" className="max-w-6xl mx-auto px-6 py-20">
-        <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Cloud Architecture meets Data Engineering
-        </h3>
-        <div className="h-1 w-24 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 mb-4" />
-        <p className="text-zinc-400 max-w-2xl mb-12">
-          Designing secure, scalable data platforms on AWS - from real-time streaming to governed, self-serve analytics.
-        </p>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="group/glow relative isolate hover:z-10">
-          <HoverGlow gradient="from-sky-500/50 via-violet-500/30 to-rose-500/40" />
-          <div className="relative h-full bg-zinc-800/60 border border-sky-500/30 rounded-xl p-8 shadow-[0_0_35px_rgba(56,189,248,0.12)] transition-all duration-500 hover:scale-[1.02] hover:bg-zinc-900 hover:bg-gradient-to-br hover:from-sky-500/25 hover:via-violet-500/10 hover:to-transparent hover:border-sky-400/70 hover:shadow-[0_0_45px_rgba(56,189,248,0.35)]">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-400 mb-4">
-              <Compass className="h-4 w-4" /> Background &amp; Mission
-            </div>
-            <h4 className="text-xl md:text-2xl font-bold text-white mb-4 leading-snug">
-              ~12 years building scalable, secure data platforms and cloud architectures across defense, healthcare, fintech, and sports tech.
-            </h4>
-            <div className="space-y-4 text-zinc-400 leading-relaxed mb-6">
-              {portfolioData.summary.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-
-            <div className="border-t border-zinc-700 pt-6">
-              <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">
-                Trusted Leadership At
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="border border-zinc-700 rounded-lg px-3 py-2">
-                  <p className="text-sm font-bold text-sky-400">msg Global Solutions</p>
-                  <p className="text-xs text-zinc-500">Senior Consultant</p>
-                </div>
-                <div className="border border-zinc-700 rounded-lg px-3 py-2">
-                  <p className="text-sm font-bold text-emerald-400">Stats Perform</p>
-                  <p className="text-xs text-zinc-500">Software Engineer III</p>
-                </div>
-                <div className="border border-zinc-700 rounded-lg px-3 py-2">
-                  <p className="text-sm font-bold text-violet-400">EXL Services</p>
-                  <p className="text-xs text-zinc-500">Senior Consultant</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {[
-              {
-                label: "Experience",
-                icon: Clock,
-                value: "~12 Yrs",
-                caption: "Software Engineering",
-                tagClass: "border-sky-500/40 text-sky-300 bg-sky-500/10",
-                iconClass: "text-sky-400",
-                cardClass: "border-sky-500/30 shadow-[0_0_30px_rgba(56,189,248,0.15)] hover:bg-zinc-900 hover:bg-gradient-to-br hover:from-sky-500/25 hover:via-violet-500/10 hover:to-transparent hover:border-sky-400/70 hover:shadow-[0_0_45px_rgba(56,189,248,0.35)]",
-                glow: "from-sky-500/50 via-violet-500/30 to-rose-500/40",
-                activeCard: "border-sky-400/70 shadow-[0_0_45px_rgba(56,189,248,0.35)]",
-                activeBg: "bg-gradient-to-br from-sky-500/25 via-violet-500/10 to-transparent",
-              },
-              {
-                label: "AWS Expertise",
-                icon: Cloud,
-                value: "~8 Yrs",
-                caption: "Hands-on AWS",
-                tagClass: "border-emerald-500/40 text-emerald-300 bg-emerald-500/10",
-                iconClass: "text-emerald-400",
-                cardClass: "border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.15)] hover:bg-zinc-900 hover:bg-gradient-to-br hover:from-emerald-500/25 hover:via-sky-500/10 hover:to-transparent hover:border-emerald-400/70 hover:shadow-[0_0_45px_rgba(16,185,129,0.35)]",
-                glow: "from-emerald-500/50 via-sky-500/30 to-violet-500/40",
-                activeCard: "border-emerald-400/70 shadow-[0_0_45px_rgba(16,185,129,0.35)]",
-                activeBg: "bg-gradient-to-br from-emerald-500/25 via-sky-500/10 to-transparent",
-              },
-              {
-                label: "Credentials",
-                icon: Award,
-                value: `${certificationCount}`,
-                caption: "Professional Certifications",
-                tagClass: "border-amber-500/40 text-amber-300 bg-amber-500/10",
-                iconClass: "text-amber-400",
-                cardClass: "border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.15)] hover:bg-zinc-900 hover:bg-gradient-to-br hover:from-amber-500/25 hover:via-emerald-500/10 hover:to-transparent hover:border-amber-400/70 hover:shadow-[0_0_45px_rgba(245,158,11,0.35)]",
-                glow: "from-amber-500/50 via-emerald-500/30 to-sky-500/40",
-                activeCard: "border-amber-400/70 shadow-[0_0_45px_rgba(245,158,11,0.35)]",
-                activeBg: "bg-gradient-to-br from-amber-500/25 via-emerald-500/10 to-transparent",
-              },
-              {
-                label: "Delivery",
-                icon: Briefcase,
-                value: `${sortedExperiences.length}`,
-                caption: "Companies & Programs",
-                tagClass: "border-violet-500/40 text-violet-300 bg-violet-500/10",
-                iconClass: "text-violet-400",
-                cardClass: "border-violet-500/30 shadow-[0_0_30px_rgba(139,92,246,0.15)] hover:bg-zinc-900 hover:bg-gradient-to-br hover:from-violet-500/25 hover:via-rose-500/10 hover:to-transparent hover:border-violet-400/70 hover:shadow-[0_0_45px_rgba(139,92,246,0.35)]",
-                glow: "from-violet-500/50 via-rose-500/30 to-sky-500/40",
-                activeCard: "border-violet-400/70 shadow-[0_0_45px_rgba(139,92,246,0.35)]",
-                activeBg: "bg-gradient-to-br from-violet-500/25 via-rose-500/10 to-transparent",
-              },
-            ].map((stat, statIdx) => (
-              <div
-                key={stat.label}
-                className={`group/glow relative isolate ${statIdx === selectedAboutStat ? "z-10" : "hover:z-10"}`}
-              >
-              <HoverGlow gradient={stat.glow} active={statIdx === selectedAboutStat} />
-              <div
-                onClick={() => setSelectedAboutStat(statIdx === selectedAboutStat ? null : statIdx)}
-                className={`relative h-full overflow-hidden border rounded-xl p-5 flex flex-col justify-between cursor-pointer transition-all duration-500 hover:scale-[1.05] ${statIdx === selectedAboutStat ? `scale-[1.05] bg-zinc-900 ${stat.activeCard} ${stat.activeBg}` : `bg-zinc-800/60 ${stat.cardClass}`}`}
-              >
-                <stat.icon className={`absolute -right-3 -bottom-3 h-20 w-20 opacity-[0.06] ${stat.iconClass}`} />
-                <div className="relative flex items-center justify-between mb-6">
-                  <span className={`px-2 py-1 rounded-md text-[10px] font-mono uppercase tracking-widest border ${stat.tagClass}`}>
-                    {stat.label}
-                  </span>
-                  <stat.icon className={`h-4 w-4 ${stat.iconClass}`} />
-                </div>
-                <div className="relative">
-                  <p className="text-3xl font-bold text-white">{stat.value}</p>
-                  <p className="text-xs text-zinc-500 mt-1">{stat.caption}</p>
-                </div>
-              </div>
-              </div>
+      <Section id="about" eyebrow="About" title="Cloud architecture meets data engineering">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+          <FadeIn className="lg:col-span-3 space-y-4 text-zinc-400 leading-relaxed">
+            {portfolioData.summary.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section id="skills" className="py-20">
-        <div className="max-w-5xl mx-auto px-6 mb-12">
-          <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Skills &amp; Technical Expertise
-          </h3>
-          <div className="h-1 w-24 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 mb-4" />
-          <p className="text-zinc-400 max-w-2xl">
-            A breakdown of the cloud, data, and engineering competencies I bring to every project.
-          </p>
-        </div>
-
-        <RingCarousel
-          count={skillCategories.length}
-          sizes={SKILL_SIZES}
-          label="skill category"
-          glowFor={(idx) => SKILL_ACCENTS[idx % SKILL_ACCENTS.length].glow}
-          renderCard={(idx, isActive, height) => {
-            const category = skillCategories[idx];
-            const accent = SKILL_ACCENTS[idx % SKILL_ACCENTS.length];
-            const { icon: Icon, tagline } = SKILL_META[category.category] ?? { icon: Compass, tagline: "Core competency area" };
-
-            return (
-              <div
-                style={{ height }}
-                className={`relative flex flex-col border rounded-xl p-6 overflow-y-auto transition-colors duration-500 ${isActive ? `bg-zinc-900 ${accent.activeCard} ${accent.activeBg}` : `bg-zinc-800/60 ${accent.cardClass}`}`}
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className={`h-12 w-12 flex-none rounded-lg flex items-center justify-center border ${accent.iconWrap}`}>
-                    <Icon className={`h-5 w-5 ${accent.iconClass}`} />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold text-white">{category.category}</h4>
-                    <p className={`font-mono text-xs ${accent.iconClass}`}>&gt; {tagline}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="flex items-center gap-1.5 text-xs text-zinc-500">
-                    <Hash className="h-3.5 w-3.5" /> {category.skills.length} skills
-                  </span>
-                  <span className={`px-2 py-1 rounded-md text-[10px] font-mono uppercase tracking-widest border ${accent.tagClass}`}>
-                    Core Stack
-                  </span>
-                </div>
-
-                <div className="border-t border-zinc-700 pt-4 flex flex-wrap gap-2">
-                  {category.skills.map((skill, sIdx) => (
-                    <motion.div
-                      key={sIdx}
-                      className="bg-zinc-700 text-zinc-300 px-3 py-1 rounded-full text-sm font-medium border border-transparent hover:border-zinc-500 hover:text-white transition-colors"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ delay: (sIdx + 1) * 0.05 }}
-                    >
-                      {skill}
-                    </motion.div>
-                  ))}
-                </div>
+          </FadeIn>
+          <FadeIn delay={0.1} className="lg:col-span-2 space-y-8">
+            <div>
+              <h3 className="text-sm font-medium text-zinc-200 mb-3">Domains</h3>
+              <div className="flex flex-wrap gap-2">
+                {DOMAINS.map((domain) => <Chip key={domain}>{domain}</Chip>)}
               </div>
-            );
-          }}
-        />
-      </section>
-
-      {/* Experience */}
-      <section id="experience" className="bg-zinc-900 border-t border-zinc-700 py-20">
-        <div className="max-w-5xl mx-auto px-6 mb-12">
-          <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">Experience</h3>
-          <div className="h-1 w-24 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 mb-4" />
-          <p className="text-zinc-400 max-w-2xl">
-            ~12 years shipping data platforms and cloud architectures across defense, healthcare, fintech, and sports tech.
-          </p>
+            </div>
+            <div>
+              <h3 className="text-sm font-medium text-zinc-200 mb-3">Recognition</h3>
+              <ul className="space-y-3 text-sm text-zinc-400">
+                {portfolioData.recognition.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Award className="h-4 w-4 flex-none mt-0.5 text-amber-400/80" />
+                    <span>{renderBold(item)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-sm font-medium text-zinc-200 mb-3">Experience at</h3>
+              <ul className="space-y-1.5 text-sm text-zinc-400">
+                {sortedExperiences.map((job) => (
+                  <li key={job.company}>{job.company}</li>
+                ))}
+              </ul>
+            </div>
+          </FadeIn>
         </div>
+      </Section>
 
-        <RingCarousel
-          count={sortedExperiences.length}
-          sizes={EXPERIENCE_SIZES}
-          label="experience"
-          glowFor={(idx) => EXPERIENCE_ACCENTS[idx % EXPERIENCE_ACCENTS.length].glow}
-          renderCard={(idx, isActive, height) => (
-            <ExperienceCard job={sortedExperiences[idx]} idx={idx} isActive={isActive} height={height} />
-          )}
-        />
-      </section>
-
-      {/* Certifications */}
-      <section id="certifications" className="bg-zinc-900 border-t border-zinc-700 py-12 overflow-hidden">
-        <div className="max-w-5xl mx-auto px-6 mb-8">
-          <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">Certifications</h3>
-          <div className="h-1 w-24 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 mb-4" />
-          <p className="text-zinc-400 max-w-2xl">
-            {certificationCount} verified AWS and HashiCorp credentials spanning architecture, data engineering, security, and ML.
-          </p>
-        </div>
-
-        <div
-          onClick={() => setSelectedCert(null)}
-          className="relative w-full overflow-hidden group py-10 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
-        >
-          <div
-            className={`flex w-max gap-6 pr-6 animate-[marquee_50s_linear_infinite] group-hover:[animation-play-state:paused] ${selectedCert !== null ? "[animation-play-state:paused]" : ""}`}
-          >
-            {[...certifications, ...certifications].map((cert, idx) => {
-              const level = cert.title.includes('Professional')
-                ? 'Professional'
-                : cert.title.includes('Specialty')
-                ? 'Specialty'
-                : cert.title.includes('Associate')
-                ? 'Associate'
-                : cert.title.includes('Practitioner')
-                ? 'Practitioner'
-                : 'Certified';
-              const isCertActive = selectedCert === idx;
-              const isDimmed = selectedCert !== null && !isCertActive;
-              return (
-                <motion.a
-                  key={`${cert.title}-${idx}`}
-                  href={cert.publicUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={isCertActive ? `Open ${cert.title} on Credly` : cert.title}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    // First click spotlights the card; clicking the spotlighted card opens Credly.
-                    if (!isCertActive) {
-                      e.preventDefault();
-                      setSelectedCert(idx);
-                    }
-                  }}
-                  initial={false}
-                  animate={{
-                    scale: isCertActive ? 1.06 : isDimmed ? 0.92 : 1,
-                    opacity: isDimmed ? 0.55 : 1,
-                    filter: isDimmed ? "grayscale(0.8)" : "grayscale(0)",
-                  }}
-                  whileHover={isCertActive ? undefined : { scale: isDimmed ? 0.96 : 1.05, opacity: 1, filter: "grayscale(0)" }}
-                  transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className={`group/glow relative isolate block flex-shrink-0 w-72 ${isCertActive ? "z-10" : "hover:z-10"}`}
-                >
-                  <HoverGlow gradient="from-amber-500/50 via-emerald-500/30 to-sky-500/40" active={isCertActive} />
-                  <div
-                    className={`relative flex h-full flex-col gap-3 border rounded-xl p-5 transition-colors duration-500 ${isCertActive ? "border-amber-400/70 shadow-[0_0_35px_rgba(245,158,11,0.4)] bg-zinc-900 bg-gradient-to-br from-amber-500/25 via-emerald-500/10 to-transparent" : "bg-zinc-800/60 border-amber-500/30 shadow-[0_0_25px_rgba(245,158,11,0.1)] group-hover/glow:bg-zinc-900 group-hover/glow:bg-gradient-to-br group-hover/glow:from-amber-500/25 group-hover/glow:via-emerald-500/10 group-hover/glow:to-transparent group-hover/glow:border-amber-400/70 group-hover/glow:shadow-[0_0_35px_rgba(245,158,11,0.4)]"}`}
-                  >
-                  <div className="flex items-start justify-between">
-                    <img
-                      src={cert.imageUrl}
-                      alt={cert.title}
-                      className="h-12 w-12 object-contain"
-                    />
-                    <span className="px-2 py-1 rounded-md text-[10px] font-mono uppercase tracking-widest border border-amber-500/40 text-amber-300 bg-amber-500/10">
-                      {level}
-                    </span>
-                  </div>
-                  <p className="text-sm font-bold text-white leading-snug">{cert.title}</p>
-                  <div className="flex items-center justify-between border-t border-zinc-700 pt-3 text-xs">
-                    <span className="flex items-center gap-1.5 text-emerald-400">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Verified
-                    </span>
-                    <ExternalLink className={`h-3.5 w-3.5 ${isCertActive ? "text-amber-300" : "text-zinc-500"}`} />
-                  </div>
-                  </div>
-                </motion.a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Education */}
-      <section id="education" className="max-w-4xl mx-auto px-6 py-20 border-t border-zinc-700">
-        <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">Education</h3>
-        <div className="h-1 w-24 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 mb-4" />
-        <p className="text-zinc-400 max-w-2xl mb-12">
-          The engineering foundation behind a career in cloud architecture and data systems.
-        </p>
-        <div className="flex justify-center">
-          {education.map((edu, idx) => (
-            <motion.div
-              key={idx}
-              className="group/glow relative isolate w-full md:w-2/3 lg:w-1/2"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <HoverGlow gradient="from-sky-500/50 via-violet-500/30 to-rose-500/40" active={educationSelected} />
-              <Card
-                onClick={() => setEducationSelected((prev) => !prev)}
-                className={`cursor-pointer hover:scale-[1.04] ${educationSelected ? "scale-[1.04] border-sky-400/70 shadow-[0_0_45px_rgba(56,189,248,0.35)] bg-zinc-900 bg-gradient-to-br from-sky-500/25 via-violet-500/10 to-transparent" : "border-sky-500/30 shadow-[0_0_30px_rgba(56,189,248,0.12)] hover:bg-zinc-900 hover:bg-gradient-to-br hover:from-sky-500/25 hover:via-violet-500/10 hover:to-transparent hover:border-sky-400/70 hover:shadow-[0_0_45px_rgba(56,189,248,0.35)]"}`}
-              >
-                <CardContent className="p-6">
-                  <h4 className="text-lg font-bold text-white">{edu.degree}</h4>
-                  <div className="text-sm text-zinc-500 mt-1">
-                    <p>{edu.institution}, {edu.location}</p>
-                    <p>{edu.period}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+      {/* Impact */}
+      <Section
+        id="impact"
+        eyebrow="Impact"
+        title="Results that shipped"
+        description="Measurable outcomes from production and pre-sales delivery. Details are in the experience section below."
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {IMPACT.map((item, idx) => (
+            <FadeIn key={item.label} delay={idx * 0.04} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-6">
+              <p className="text-3xl font-semibold tracking-tight text-white">{item.metric}</p>
+              <p className="mt-1 text-sm font-medium text-sky-300">{item.label}</p>
+              <p className="mt-3 text-sm text-zinc-500 leading-relaxed">{item.context}</p>
+            </FadeIn>
           ))}
         </div>
-      </section>
+      </Section>
+
+      {/* Experience */}
+      <Section
+        id="experience"
+        eyebrow="Experience"
+        title="Where I've worked"
+        description="~12 years shipping data platforms and cloud architectures across defense, healthcare, fintech, and sports tech."
+      >
+        <ol className="relative ml-1 border-l border-white/10 space-y-12">
+          {sortedExperiences.map((job, idx) => (
+            <ExperienceItem key={job.company} job={job} isCurrent={idx === 0 && job.period.endsWith('Present')} />
+          ))}
+        </ol>
+      </Section>
+
+      {/* Skills */}
+      <Section
+        id="skills"
+        eyebrow="Skills"
+        title="Technical expertise"
+        description="The cloud, data, and engineering competencies I bring to every project."
+      >
+        <FadeIn className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="mr-2 text-sm font-medium text-zinc-200">Primary stack</span>
+          {PRIMARY_STACK.map((skill) => <Chip key={skill} tone="accent">{skill}</Chip>)}
+        </FadeIn>
+        <div className="columns-1 md:columns-2 gap-4">
+          {skillCategories.map((category) => {
+            const { icon: Icon, tagline } = SKILL_META[category.category] ?? { icon: Compass, tagline: "Core competency area" };
+            return (
+              <FadeIn key={category.category} className="mb-4 break-inside-avoid rounded-xl border border-white/[0.08] bg-white/[0.02] p-5">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="h-9 w-9 flex-none rounded-lg border border-white/[0.08] bg-white/[0.04] flex items-center justify-center">
+                    <Icon className="h-4 w-4 text-sky-400" />
+                  </span>
+                  <div>
+                    <h3 className="font-medium text-zinc-100">{category.category}</h3>
+                    <p className="text-xs text-zinc-500">{tagline}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {category.skills.map((skill) => <Chip key={skill}>{skill}</Chip>)}
+                </div>
+              </FadeIn>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* Certifications */}
+      <Section
+        id="certifications"
+        eyebrow="Certifications"
+        title={`${certificationCount} professional certifications`}
+        description="Verified AWS and HashiCorp credentials spanning architecture, data engineering, security, ML, and GenAI. Each badge links to its Credly record."
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {certifications.map((cert, idx) => (
+            <FadeIn key={cert.title} delay={Math.min(idx, 8) * 0.03}>
+              <a
+                href={cert.publicUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full items-center gap-4 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 hover:border-white/20 hover:bg-white/[0.04] transition-colors"
+              >
+                <img src={cert.imageUrl} alt="" className="h-12 w-12 flex-none object-contain" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium leading-snug text-zinc-100">{cert.title}</p>
+                  <p className="mt-1 text-xs text-zinc-500">{certLevel(cert.title)}</p>
+                </div>
+                <ArrowUpRight className="h-4 w-4 flex-none text-zinc-600 group-hover:text-zinc-300 transition-colors" />
+              </a>
+            </FadeIn>
+          ))}
+        </div>
+      </Section>
+
+      {/* Education */}
+      <Section id="education" eyebrow="Education" title="Academic background">
+        {education.map((edu) => (
+          <FadeIn key={edu.degree} className="flex items-start gap-4 rounded-xl border border-white/[0.08] bg-white/[0.02] p-6 max-w-3xl">
+            <span className="h-10 w-10 flex-none rounded-lg border border-white/[0.08] bg-white/[0.04] flex items-center justify-center">
+              <GraduationCap className="h-5 w-5 text-sky-400" />
+            </span>
+            <div>
+              <h3 className="font-medium text-zinc-100">{edu.degree}</h3>
+              <p className="mt-1 text-sm text-zinc-400">{edu.institution}, {edu.location}</p>
+              <p className="text-sm text-zinc-500">{edu.period}</p>
+            </div>
+          </FadeIn>
+        ))}
+      </Section>
 
       {/* Contact */}
-      <section id="contact" className="max-w-5xl mx-auto px-6 py-20 border-t border-zinc-700">
-        <h3 className="text-3xl font-bold mb-2 text-white text-center">Get In Touch</h3>
-        <div className="h-px w-12 bg-zinc-700 mx-auto mb-4" />
-        <p className="text-zinc-400 text-center mb-12">
-          Open to Senior Data Engineer and Solutions Architect roles · Open to relocate.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="group/glow relative isolate hover:z-10">
-          <HoverGlow gradient="from-sky-500/50 via-violet-500/30 to-rose-500/40" />
-          <a
-            href="tel:+919611724567"
-            className="relative flex h-full items-center gap-4 bg-zinc-800/60 border border-sky-500/30 rounded-xl p-5 shadow-[0_0_25px_rgba(56,189,248,0.1)] transition-all duration-500 group-hover/glow:scale-[1.05] group-hover/glow:bg-zinc-900 group-hover/glow:bg-gradient-to-br group-hover/glow:from-sky-500/25 group-hover/glow:via-violet-500/10 group-hover/glow:to-transparent group-hover/glow:border-sky-400/70 group-hover/glow:shadow-[0_0_45px_rgba(56,189,248,0.35)]"
-          >
-            <span className="h-11 w-11 flex-none flex items-center justify-center rounded-full border border-sky-500/40 bg-sky-500/10 text-sky-400">
-              <Phone className="h-5 w-5" />
-            </span>
-            <span className="text-left">
-              <span className="block text-xs text-zinc-500 uppercase tracking-wide">Phone</span>
-              <span className="block text-white font-medium">+91-9611724567</span>
-            </span>
-          </a>
+      <Section id="contact" eyebrow="Contact" title="Let's talk">
+        <FadeIn className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-transparent p-6 sm:p-10">
+          <p className="max-w-2xl text-zinc-300 leading-relaxed">
+            Open to Senior Data Engineer and Solutions Architect roles, and open to relocate.
+            The fastest way to reach me is email - I usually reply within a day.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-medium text-zinc-900 hover:bg-zinc-200 transition-colors"
+            >
+              <Mail className="h-4 w-4" /> {EMAIL}
+            </a>
+            <CopyEmailButton />
           </div>
-
-          <div className="group/glow relative isolate hover:z-10">
-          <HoverGlow gradient="from-emerald-500/50 via-sky-500/30 to-violet-500/40" />
-          <a
-            href="mailto:jerry231088@gmail.com"
-            className="relative flex h-full items-center gap-4 bg-zinc-800/60 border border-emerald-500/30 rounded-xl p-5 shadow-[0_0_25px_rgba(16,185,129,0.1)] transition-all duration-500 group-hover/glow:scale-[1.05] group-hover/glow:bg-zinc-900 group-hover/glow:bg-gradient-to-br group-hover/glow:from-emerald-500/25 group-hover/glow:via-sky-500/10 group-hover/glow:to-transparent group-hover/glow:border-emerald-400/70 group-hover/glow:shadow-[0_0_45px_rgba(16,185,129,0.35)]"
-          >
-            <span className="h-11 w-11 flex-none flex items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
-              <Mail className="h-5 w-5" />
-            </span>
-            <span className="text-left">
-              <span className="block text-xs text-zinc-500 uppercase tracking-wide">Email</span>
-              <span className="block text-white font-medium">jerry231088@gmail.com</span>
-            </span>
-          </a>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/[0.06] pt-6">
+            <a
+              href={`tel:${PHONE.replace(/\s/g, '')}`}
+              className="flex items-center gap-3 rounded-lg p-2 -m-2 text-sm text-zinc-400 hover:text-white transition-colors"
+            >
+              <Phone className="h-4 w-4 text-zinc-500" /> {PHONE}
+            </a>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-lg p-2 -m-2 text-sm text-zinc-400 hover:text-white transition-colors"
+            >
+              <Linkedin className="h-4 w-4 text-zinc-500" /> linkedin.com/in/neerajksingh231088
+            </a>
           </div>
+        </FadeIn>
+      </Section>
+      </main>
 
-          <div className="group/glow relative isolate hover:z-10">
-          <HoverGlow gradient="from-violet-500/50 via-rose-500/30 to-sky-500/40" />
-          <a
-            href="https://www.linkedin.com/in/neerajksingh231088/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative flex h-full items-center gap-4 bg-zinc-800/60 border border-violet-500/30 rounded-xl p-5 shadow-[0_0_25px_rgba(139,92,246,0.1)] transition-all duration-500 group-hover/glow:scale-[1.05] group-hover/glow:bg-zinc-900 group-hover/glow:bg-gradient-to-br group-hover/glow:from-violet-500/25 group-hover/glow:via-rose-500/10 group-hover/glow:to-transparent group-hover/glow:border-violet-400/70 group-hover/glow:shadow-[0_0_45px_rgba(139,92,246,0.35)]"
-          >
-            <span className="h-11 w-11 flex-none flex items-center justify-center rounded-full border border-violet-500/40 bg-violet-500/10 text-violet-400">
-              <Linkedin className="h-5 w-5" />
-            </span>
-            <span className="text-left">
-              <span className="block text-xs text-zinc-500 uppercase tracking-wide">LinkedIn</span>
-              <span className="block text-white font-medium">Neeraj Kumar Singh</span>
-            </span>
-          </a>
-          </div>
+      <footer className="border-t border-white/[0.06]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+          <p>© {new Date().getFullYear()} Neeraj Kumar Singh · Senior Data Engineer &amp; AWS Solutions Architect</p>
+          <a href="#top" className="hover:text-white transition-colors">Back to top ↑</a>
         </div>
-      </section>
-
-      <footer className="text-center py-6 border-t border-zinc-700 text-xs text-zinc-500 font-mono">
-        Neeraj Kumar Singh - Senior Data Engineer | AWS Solutions Architect
       </footer>
     </div>
+    </MotionConfig>
   );
 };
 

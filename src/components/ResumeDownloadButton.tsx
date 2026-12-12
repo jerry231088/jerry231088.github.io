@@ -12,13 +12,14 @@ const ResumeDownloadButton: React.FC<ResumeDownloadButtonProps> = ({ data }) => 
     <PDFDownloadLink
       document={<ResumeDocument data={data} />}
       fileName="Neeraj_Kumar_Singh_Resume.pdf"
-      className="bg-zinc-800 border border-zinc-700 text-zinc-50 font-bold py-2 px-2.5 sm:px-4 rounded-full inline-flex items-center hover:bg-zinc-700 transition-colors text-xs sm:text-sm whitespace-nowrap"
+      aria-label="Download resume (PDF)"
+      className="h-9 px-2.5 sm:px-3.5 rounded-lg bg-white text-zinc-900 font-medium inline-flex items-center gap-2 hover:bg-zinc-200 transition-colors text-sm whitespace-nowrap"
       style={{ textDecoration: 'none' }}
     >
       {({ loading }) => (
         <>
-          <Download className="w-4 h-4 mr-0 sm:mr-2 text-sky-400" />
-          <span className="hidden sm:inline">{loading ? 'Generating Resume...' : 'Resume'}</span>
+          <Download className="w-4 h-4" aria-hidden />
+          <span className="hidden sm:inline">{loading ? 'Preparing…' : 'Resume'}</span>
         </>
       )}
     </PDFDownloadLink>

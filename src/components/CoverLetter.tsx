@@ -1,7 +1,7 @@
  import React, { useState } from 'react';
  import { createPortal } from 'react-dom';
  import { Page, Text, View, Document, StyleSheet, Font, Link, pdf } from '@react-pdf/renderer';
- import { Download, X } from 'lucide-react';
+ import { Download, FileText, X } from 'lucide-react';
 
  // --- Use the same Roboto font for consistency ---
  const baseUrl = 'https://jerry231088.github.io';
@@ -168,10 +168,11 @@
              <button
                  type="button"
                  onClick={() => setIsOpen(true)}
-                 className={className || "bg-zinc-800 border border-zinc-700 text-zinc-50 font-bold py-2 px-2.5 sm:px-4 rounded-full inline-flex items-center hover:bg-zinc-700 transition-colors text-xs sm:text-sm whitespace-nowrap"}
+                 aria-label="Generate cover letter"
+                 className={className || "h-9 px-2.5 sm:px-3.5 rounded-lg border border-white/10 text-zinc-200 font-medium inline-flex items-center gap-2 hover:bg-white/[0.06] hover:text-white transition-colors text-sm whitespace-nowrap"}
                  style={style}
              >
-                 <Download className="w-4 h-4 mr-0 sm:mr-2 text-violet-400" />
+                 <FileText className="w-4 h-4" aria-hidden />
                  <span className="hidden sm:inline">Cover Letter</span>
              </button>
 
