@@ -82,6 +82,7 @@ const IMPACT = [
   { metric: "Zero", label: "pen-test findings", context: "Terraform-defined, zero-trust IAM infrastructure audited by the client" },
   { metric: "Days → hours", label: "model deployment time", context: "vLLM GPU platform with KMS-encrypted, third-party CI/CD delivery" },
   { metric: "< $10", label: "per month for governed BI", context: "Self-serve reporting on Glue, Athena & Lake Formation, praised by the Head of Product" },
+  { metric: "Solo", label: "end-to-end ownership of a key client", context: "At Tradelab, single-handedly owned a major, high-value client account - gathered requirements, then built and shipped their trading platform for 10,000+ active users", wide: true },
 ];
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -798,10 +799,16 @@ const Portfolio: React.FC = () => {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {IMPACT.map((item, idx) => (
-            <FadeIn key={item.label} delay={idx * 0.04} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-6">
-              <p className="text-3xl font-semibold tracking-tight text-white">{item.metric}</p>
-              <p className="mt-1 text-sm font-medium text-sky-300">{item.label}</p>
-              <p className="mt-3 text-sm text-zinc-500 leading-relaxed">{item.context}</p>
+            <FadeIn
+              key={item.label}
+              delay={idx * 0.04}
+              className={`rounded-xl border border-white/[0.08] bg-white/[0.02] p-6 ${item.wide ? "sm:col-span-2 lg:col-span-3 lg:flex lg:items-center lg:gap-10" : ""}`}
+            >
+              <div className={item.wide ? "lg:w-1/3 lg:flex-none" : ""}>
+                <p className="text-3xl font-semibold tracking-tight text-white">{item.metric}</p>
+                <p className="mt-1 text-sm font-medium text-sky-300">{item.label}</p>
+              </div>
+              <p className={`mt-3 text-sm text-zinc-500 leading-relaxed ${item.wide ? "lg:mt-0" : ""}`}>{item.context}</p>
             </FadeIn>
           ))}
         </div>
