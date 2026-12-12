@@ -70,7 +70,18 @@ const SKILL_META: Record<string, { icon: LucideIcon; tagline: string }> = {
   "Project Management & Documentation": { icon: FileText, tagline: "Planning & knowledge management" },
 };
 
-const PRIMARY_STACK = ["Python", "AWS", "Terraform", "PySpark", "Kafka (MSK)", "Kinesis", "Glue & Athena", "Amazon Bedrock"];
+// The tools that recur across the projects in `experiences`, most-used first.
+const PRIMARY_STACK = [
+  "Python",
+  "AWS",
+  "Terraform",
+  "Serverless (Lambda, EventBridge)",
+  "Kinesis & MSK (Kafka)",
+  "Glue, Athena & Lake Formation",
+  "DynamoDB",
+  "FastAPI",
+  "Amazon Bedrock & RAG",
+];
 
 const DOMAINS = ["Defense", "Healthcare", "FinTech", "Sports Tech", "Enterprise AI"];
 
@@ -260,7 +271,7 @@ const CopyEmailButton: React.FC = () => {
       aria-label="Copy email address"
       className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 px-4 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors"
     >
-      {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+      {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4 text-violet-400" />}
       {copied ? "Copied" : "Copy email"}
     </button>
   );
@@ -921,9 +932,9 @@ const Portfolio: React.FC = () => {
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-medium text-zinc-900 hover:bg-zinc-200 transition-colors"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 px-4 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
-              <Mail className="h-4 w-4" /> {EMAIL}
+              <Mail className="h-4 w-4 text-sky-400" /> {EMAIL}
             </a>
             <CopyEmailButton />
           </div>
@@ -932,7 +943,7 @@ const Portfolio: React.FC = () => {
               href={`tel:${PHONE.replace(/\s/g, '')}`}
               className="flex items-center gap-3 rounded-lg p-2 -m-2 text-sm text-zinc-400 hover:text-white transition-colors"
             >
-              <Phone className="h-4 w-4 text-zinc-500" /> {PHONE}
+              <Phone className="h-4 w-4 text-emerald-400" /> {PHONE}
             </a>
             <a
               href={LINKEDIN}
@@ -940,7 +951,10 @@ const Portfolio: React.FC = () => {
               rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-lg p-2 -m-2 text-sm text-zinc-400 hover:text-white transition-colors"
             >
-              <Linkedin className="h-4 w-4 text-zinc-500" /> linkedin.com/in/neerajksingh231088
+              <span className="h-6 w-6 flex-none rounded-md bg-[#0A66C2] flex items-center justify-center">
+                <Linkedin className="h-3.5 w-3.5 text-white" fill="currentColor" strokeWidth={0} />
+              </span>
+              linkedin.com/in/neerajksingh231088
             </a>
           </div>
         </FadeIn>
