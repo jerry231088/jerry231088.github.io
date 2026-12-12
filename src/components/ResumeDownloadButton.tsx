@@ -13,7 +13,7 @@ const ResumeDownloadButton: React.FC<ResumeDownloadButtonProps> = ({ data }) => 
       document={<ResumeDocument data={data} />}
       fileName="Neeraj_Kumar_Singh_Resume.pdf"
       aria-label="Download resume (PDF)"
-      className="h-9 px-2.5 sm:px-3.5 rounded-lg bg-white text-zinc-900 font-medium inline-flex items-center gap-2 hover:bg-zinc-200 transition-colors text-sm whitespace-nowrap"
+      className="h-9 px-2.5 sm:px-3.5 rounded-lg border border-white/10 text-zinc-200 font-medium inline-flex items-center gap-2 hover:bg-white/[0.06] hover:text-white transition-colors text-sm whitespace-nowrap"
       style={{ textDecoration: 'none' }}
     >
       {({ loading }) => (

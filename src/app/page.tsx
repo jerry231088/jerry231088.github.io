@@ -82,7 +82,7 @@ const IMPACT = [
   { metric: "Zero", label: "pen-test findings", context: "Terraform-defined, zero-trust IAM infrastructure audited by the client" },
   { metric: "Days → hours", label: "model deployment time", context: "vLLM GPU platform with KMS-encrypted, third-party CI/CD delivery" },
   { metric: "< $10", label: "per month for governed BI", context: "Self-serve reporting on Glue, Athena & Lake Formation, praised by the Head of Product" },
-  { metric: "Solo", label: "end-to-end ownership of a key client", context: "At Tradelab, single-handedly owned a major, high-value client account - gathered requirements, then built and shipped their trading platform for 10,000+ active users", wide: true },
+  { metric: "Solo", label: "end-to-end ownership of key clients", context: "At Tradelab, single-handedly owned major, high-value client accounts - Zerodha and Religare Broking - gathering requirements, then building and shipping their trading platforms for 10,000+ active users", wide: true },
 ];
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -529,6 +529,11 @@ const Portfolio: React.FC = () => {
       imageUrl: '/badges/aws-certified-ai-business-strategist-early-adopter.png'
     },
     {
+      title: 'AWS Certified AI Business Strategist',
+      publicUrl: 'https://www.credly.com/badges/a2011547-7c5b-4d66-b49e-375ff4ffebc3/public_url',
+      imageUrl: '/badges/aws-certified-ai-business-strategist.png'
+    },
+    {
       title: 'AWS Certified Cloud Practitioner',
       publicUrl: 'https://www.credly.com/badges/32aacb39-113c-4bd1-b69f-3120776bafcf/public_url',
       imageUrl: '/badges/aws-cloud-practitioner.png'
@@ -603,7 +608,7 @@ const Portfolio: React.FC = () => {
 
   const activeSection = useActiveSection(SECTION_IDS);
   const featuredCerts = certifications.filter((c) =>
-    ['/badges/aws-sa-pro.png', '/badges/aws-data-engineer.png', '/badges/aws-certified-security-specialty.png'].includes(c.imageUrl)
+    ['/badges/aws-sa-pro.png', '/badges/aws-certified-generative-ai-developer-professional.png', '/badges/aws-certified-security-specialty.png'].includes(c.imageUrl)
   );
 
   const heroStats = [
@@ -696,13 +701,13 @@ const Portfolio: React.FC = () => {
               lakes, and GenAI pipelines that turn documents into structured data. Architecture to production, end to end.
             </p>
             <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-400">
-              <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-zinc-500" /> Bengaluru, India</span>
-              <span className="flex items-center gap-1.5"><Briefcase className="h-4 w-4 text-zinc-500" /> Currently at {sortedExperiences[0].company.split(' ').slice(0, 2).join(' ')}</span>
+              <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-rose-400" /> Bengaluru, India</span>
+              <span className="flex items-center gap-1.5"><Briefcase className="h-4 w-4 text-amber-400" /> Currently at {sortedExperiences[0].company.split(' ').slice(0, 2).join(' ')}</span>
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${EMAIL}`}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-medium text-zinc-900 hover:bg-zinc-200 transition-colors"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 px-4 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors"
               >
                 <Mail className="h-4 w-4" /> Get in touch
               </a>
@@ -717,9 +722,9 @@ const Portfolio: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0A66C2] text-white hover:bg-[#004182] transition-colors"
               >
-                <Linkedin className="h-4 w-4" />
+                <Linkedin className="h-4 w-4" fill="currentColor" strokeWidth={0} />
               </a>
             </div>
           </FadeIn>
