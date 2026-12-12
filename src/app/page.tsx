@@ -3,7 +3,7 @@
 import { motion, MotionConfig } from "framer-motion";
 import React from "react";
 import {
-  Mail, Linkedin, Phone, Youtube, MapPin, Award, Briefcase, Clock, Cloud, Compass, Cpu, Database, Code2, Layers,
+  Mail, Phone, Youtube, MapPin, Award, Briefcase, Clock, Cloud, Compass, Cpu, Database, Code2, Layers,
   GitBranch, Activity, BarChart3, FileText, ShieldCheck, GraduationCap, ArrowRight, ArrowUpRight, Copy, Check,
   Menu, X, type LucideIcon,
 } from 'lucide-react';
@@ -249,6 +249,17 @@ const ExperienceItem: React.FC<{ job: ExperienceJob; isCurrent: boolean }> = ({ 
         </div>
       </FadeIn>
     </li>
+);
+
+// Official LinkedIn mark: brand-blue rounded square with a white "in".
+const LinkedInLogo: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 24 24" aria-hidden className={className}>
+    <rect width="24" height="24" rx="3" fill="#0A66C2" />
+    <path
+      fill="#fff"
+      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"
+    />
+  </svg>
 );
 
 const CopyEmailButton: React.FC = () => {
@@ -643,7 +654,7 @@ const Portfolio: React.FC = () => {
       <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-zinc-950/80 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <a href="#top" className="flex items-center gap-2.5 flex-none">
-            <span className="h-8 w-8 rounded-lg bg-white text-zinc-900 font-semibold text-sm flex items-center justify-center">NS</span>
+            <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-400 via-blue-500 to-violet-500 text-white font-semibold text-sm flex items-center justify-center shadow-sm shadow-sky-500/20">NS</span>
             <span className="hidden sm:block text-sm font-medium text-zinc-200">Neeraj Kumar Singh</span>
           </a>
           <nav aria-label="Sections" className="hidden lg:flex items-center gap-1 text-sm">
@@ -733,9 +744,9 @@ const Portfolio: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0A66C2] text-white hover:bg-[#004182] transition-colors"
+                className="inline-flex h-10 w-10 rounded-lg hover:opacity-85 transition-opacity"
               >
-                <Linkedin className="h-4 w-4" fill="currentColor" strokeWidth={0} />
+                <LinkedInLogo className="h-10 w-10" />
               </a>
             </div>
           </FadeIn>
@@ -938,7 +949,7 @@ const Portfolio: React.FC = () => {
             </a>
             <CopyEmailButton />
           </div>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/[0.06] pt-6">
+          <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/[0.06] pt-6">
             <a
               href={`tel:${PHONE.replace(/\s/g, '')}`}
               className="flex items-center gap-3 rounded-lg p-2 -m-2 text-sm text-zinc-400 hover:text-white transition-colors"
@@ -951,9 +962,7 @@ const Portfolio: React.FC = () => {
               rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-lg p-2 -m-2 text-sm text-zinc-400 hover:text-white transition-colors"
             >
-              <span className="h-6 w-6 flex-none rounded-md bg-[#0A66C2] flex items-center justify-center">
-                <Linkedin className="h-3.5 w-3.5 text-white" fill="currentColor" strokeWidth={0} />
-              </span>
+              <LinkedInLogo className="h-4 w-4 flex-none" />
               linkedin.com/in/neerajksingh231088
             </a>
           </div>
